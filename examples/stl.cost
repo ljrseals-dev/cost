@@ -1,0 +1,10 @@
+# ILLUSTRATIVE sample entries. The plugin checks that the table is consistent; it does not prove
+# that any bound is true. Verify every row (or tie it to your Lean proofs) before relying on it.
+#
+# Format: <algorithm> metric=<m> proof=<exact|tight|gap|upper_only> [lower=<class>] upper=<class> [exact=".."] [note=".."]
+std::max_element metric=comparisons proof=exact  lower=n      upper=n      exact="n-1"  note="standard: exactly max(N-1,0) comparisons"
+std::find metric=predicate proof=tight  lower=n      upper=n      note="worst case (not found); adversary argument"
+std::binary_search metric=comparisons proof=tight  lower=logn   upper=logn   note="worst case on sorted input; decision-tree bound"
+std::sort metric=comparisons proof=tight  lower=nlogn  upper=nlogn   note="worst case, comparison model"
+std::stable_sort/no_buf metric=comparisons proof=gap    lower=nlogn  upper=nlog2n note="standard guarantee when no extra memory is available"
+std::partial_sort metric=comparisons proof=upper_only upper=nlogn note="heap-based O(n log k) <= O(n log n); no lower bound recorded"
